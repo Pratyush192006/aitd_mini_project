@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="JobConnect - Find jobs, explore companies, and manage applications.">
+<title>JobConnect - Find Your Dream Job</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<section class="route-page" id="page-home" data-route="home" hidden>
+ <!-- Navbar --> 
+<nav>
+<div class="logo">
+            Job<span>Connect</span>
+</div>
+<ul class="nav-links">
+<li><a href="#home" class="active">Home</a></li>
+<li><a href="#jobs">Jobs</a></li>
+<li><a href="#companies">Companies</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="nav-buttons">
+<a class="login-btn" href="#login">Login</a>
+<a class="register-btn" href="#register">Register</a>
+</div>
+</nav>
+ <!-- Hero --> 
+<section class="hero">
+<h1>Find Your Dream Job</h1>
+<p>
+            Discover thousands of job opportunities and build your career.
+        </p>
+<div class="search-box">
+<input id="homeJobSearch" placeholder="Job title, skills or keywords" type="text"/>
+<input id="homeLocationSearch" placeholder="Location" type="text"/>
+<select id="homeCategoryFilter">
+<option value="">Job Type</option>
+<option>Full Time</option>
+<option>Part Time</option>
+<option>Internship</option>
+<option>Remote</option>
+</select>
+<button class="search-btn" onclick="window.location.hash='#jobs'">
+                Search
+            </button>
+</div>
+</section>
+ <!-- Categories --> 
+<section class="section">
+<div class="container">
+<div class="section-title">
+<h2>Popular Job Categories</h2>
+<p>Explore opportunities in different fields</p>
+</div>
+<div class="categories">
+<a class="category-card category-link" href="#jobs">
+<div class="category-icon">💻</div>
+<h3>Technology</h3>
+<p>30 Jobs Available</p>
+</a>
+<a class="category-card category-link" href="#finance">
+<div class="category-icon">📊</div>
+<h3>Finance</h3>
+<p>30 Jobs Available</p>
+</a>
+<a class="category-card category-link" href="#design">
+<div class="category-icon">🎨</div>
+<h3>Design</h3>
+<p>30 Jobs Available</p>
+</a>
+<a class="category-card category-link" href="#marketing">
+<div class="category-icon">📢</div>
+<h3>Marketing</h3>
+<p>30 Jobs Available</p>
+</a>
+</div>
+</div>
+</section>
+ <!-- Featured Jobs --> 
+<section class="section">
+<div class="container">
+<div class="section-title">
+<h2>Featured Jobs</h2>
+<p>Latest job opportunities for you</p>
+</div>
+<div class="jobs js-live-jobs">
+<!-- JS will populate featured jobs here -->
+</div>
+</div>
+</section>
+ <!-- CTA --> 
+<div class="container">
+<div class="cta">
+<h2>Are You Hiring?</h2>
+<p>
+                Find the right candidates for your company.
+            </p>
+<a class="cta-btn primary-btn" href="#login">
+                Post a Job
+            </a>
+</div>
+</div>
+ <!-- Footer --> 
+<footer>
+<div class="footer-content">
+<div>
+<h3>JobConnect</h3>
+<p>
+                    JobConnect is an online job portal that connects
+                    talented job seekers with companies and recruiters.
+                </p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#jobs">Jobs</a></li>
+<li><a href="#companies">Companies</a></li>
+<li><a href="#about">About</a></li>
+</ul>
+</div>
+<div>
+<h3>For Employers</h3>
+<ul>
+<li><a href="#login">Post a Job</a></li>
+<li><a href="#companies">Find Candidates</a></li>
+<li><a href="#login">Employer Login</a></li>
+</ul>
+</div>
+</div>
+<div class="copyright">
+            © 2026 JobConnect. All Rights Reserved.
+        </div>
+</footer>
+
+</section>
+<section class="route-page" id="page-jobs" data-route="jobs" hidden>
+<nav>
+<div class="logo">Job<span>Connect</span></div>
+<ul class="nav-links"><li><a class="" href="#home">Home</a></li><li><a class="active" href="#jobs">Jobs</a></li><li><a class="" href="#companies">Companies</a></li><li><a class="" href="#about">About</a></li><li><a class="" href="#contact">Contact</a></li></ul>
+<div class="nav-buttons"><a class="login-btn" href="#login">Login</a><a class="register-btn" href="#register">Register</a></div>
+</nav>
+<main class="inner-page">
+<section class="page-hero compact">
+<p class="eyebrow">OPPORTUNITIES</p>
+<h1>Latest Jobs</h1>
+<p>Explore all featured opportunities and their details.</p>
+</section>
+<section class="listing-page">
+<div class="container">
+<div class="listing-header">
+<h2>All Featured Jobs</h2>
+<p>Choose a job that matches your skills and career goals.</p>
+</div>
+<!-- App.js search box gets prepended here -->
+<div class="job-grid js-live-jobs">
+<!-- App.js dynamically renders job cards here -->
+</div>
+</div>
+</section>
+</main>
+<footer><div class="footer-content">
+<div><h3>JobConnect</h3><p>Connecting talented job seekers with companies and career opportunities.</p></div>
+<div><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#companies">Companies</a></li><li><a href="#about">About</a></li></ul></div>
+<div><h3>For Employers</h3><ul><li><a href="#login">Post a Job</a></li><li><a href="#companies">Find Candidates</a></li><li><a href="#login">Employer Login</a></li></ul></div>
+</div><div class="copyright">© 2026 JobConnect. All Rights Reserved.</div></footer>
+</section>
+<section class="route-page" id="page-companies" data-route="companies" hidden>
+<nav>
+<div class="logo">Job<span>Connect</span></div>
+<ul class="nav-links"><li><a class="" href="#home">Home</a></li><li><a class="" href="#jobs">Jobs</a></li><li><a class="active" href="#companies">Companies</a></li><li><a class="" href="#about">About</a></li><li><a class="" href="#contact">Contact</a></li></ul>
+<div class="nav-buttons"><a class="login-btn" href="#login">Login</a><a class="register-btn" href="#register">Register</a></div>
+</nav>
+<main class="inner-page">
+<section class="page-hero compact"><p class="eyebrow">TOP EMPLOYERS</p><h1>Companies Hiring</h1><p>Explore 15 companies and the roles they are hiring for.</p></section>
+<div class="container">
+<section class="company-grid">
+<article class="company-list-card"><div class="big-company-logo">G</div>
+<div><h2>Google</h2><p class="company-role-label">Currently Hiring For</p><p>Software Engineer, Frontend Developer, Data Analyst</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">M</div>
+<div><h2>Microsoft</h2><p class="company-role-label">Currently Hiring For</p><p>Backend Developer, Cloud Engineer, Software Engineer</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">A</div>
+<div><h2>Amazon</h2><p class="company-role-label">Currently Hiring For</p><p>SDE, Cloud Associate, Business Analyst</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">T</div>
+<div><h2>TCS</h2><p class="company-role-label">Currently Hiring For</p><p>Software Developer, Java Developer, System Engineer</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">I</div>
+<div><h2>Infosys</h2><p class="company-role-label">Currently Hiring For</p><p>Full Stack Developer, Data Analyst, IT Consultant</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">W</div>
+<div><h2>Wipro</h2><p class="company-role-label">Currently Hiring For</p><p>Python Developer, Cloud Engineer, QA Engineer</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">A</div>
+<div><h2>Accenture</h2><p class="company-role-label">Currently Hiring For</p><p>Software Engineer, Business Analyst, UI/UX Designer</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">D</div>
+<div><h2>Deloitte</h2><p class="company-role-label">Currently Hiring For</p><p>Data Analyst, Technology Consultant, Cybersecurity Analyst</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">I</div>
+<div><h2>IBM</h2><p class="company-role-label">Currently Hiring For</p><p>AI Engineer, Cloud Developer, Data Scientist</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">A</div>
+<div><h2>Adobe</h2><p class="company-role-label">Currently Hiring For</p><p>UI Engineer, Product Designer, Software Engineer</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">F</div>
+<div><h2>Flipkart</h2><p class="company-role-label">Currently Hiring For</p><p>SDE, Product Analyst, UX Designer</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">R</div>
+<div><h2>Razorpay</h2><p class="company-role-label">Currently Hiring For</p><p>Backend Engineer, Product Designer, Data Analyst</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">Z</div>
+<div><h2>Zoho</h2><p class="company-role-label">Currently Hiring For</p><p>Software Developer, QA Engineer, Product Designer</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">S</div>
+<div><h2>Swiggy</h2><p class="company-role-label">Currently Hiring For</p><p>Frontend Engineer, Data Scientist, Product Manager</p><a class="text-link" href="#jobs">View Jobs →</a></div></article><article class="company-list-card"><div class="big-company-logo">T</div>
+<div><h2>Tech Mahindra</h2><p class="company-role-label">Currently Hiring For</p><p>Java Developer, Network Engineer, Software Tester</p><a class="text-link" href="#jobs">View Jobs →</a></div></article>
+</section>
+</div>
+</main>
+<footer><div class="footer-content">
+<div><h3>JobConnect</h3><p>Connecting talented job seekers with companies and career opportunities.</p></div>
+<div><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#companies">Companies</a></li><li><a href="#about">About</a></li></ul></div>
+<div><h3>For Employers</h3><ul><li><a href="#login">Post a Job</a></li><li><a href="#companies">Find Candidates</a></li><li><a href="#login">Employer Login</a></li></ul></div>
+</div><div class="copyright">© 2026 JobConnect. All Rights Reserved.</div></footer>
+</section>
+<section class="route-page" id="page-about" data-route="about" hidden>
+<nav>
+<div class="logo">Job<span>Connect</span></div>
+<ul class="nav-links"><li><a class="" href="#home">Home</a></li><li><a class="" href="#jobs">Jobs</a></li><li><a class="" href="#companies">Companies</a></li><li><a class="active" href="#about">About</a></li><li><a class="" href="#contact">Contact</a></li></ul>
+<div class="nav-buttons"><a class="login-btn" href="#login">Login</a><a class="register-btn" href="#register">Register</a></div>
+</nav>
+<main class="inner-page">
+<section class="page-hero"><p class="eyebrow">ABOUT JOBCONNECT</p><h1>Connecting Talent With Opportunity</h1>
+<p>JobConnect is an online recruitment platform designed to make job discovery and hiring simple, organized and accessible.</p></section>
+<div class="container">
+<section class="info-grid">
+<div class="info-card"><span>🎯</span><h2>Our Mission</h2><p>Help job seekers discover suitable opportunities while helping companies find skilled candidates quickly.</p></div>
+<div class="info-card"><span>💡</span><h2>What We Offer</h2><p>Job search, company discovery, category-based opportunities, applications and role-based dashboards.</p></div>
+<div class="info-card"><span>🚀</span><h2>Our Vision</h2><p>Create a simple digital bridge between students, professionals, recruiters and growing organizations.</p></div>
+</section>
+<section class="about-story"><h2>Why Choose JobConnect?</h2><p>Users can browse jobs by category, explore companies and use dedicated dashboards according to their role. Companies can publish vacancies, while job seekers can discover opportunities that match their skills.</p></section>
+</div>
+</main>
+<footer><div class="footer-content">
+<div><h3>JobConnect</h3><p>Connecting talented job seekers with companies and career opportunities.</p></div>
+<div><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#companies">Companies</a></li><li><a href="#about">About</a></li></ul></div>
+<div><h3>For Employers</h3><ul><li><a href="#login">Post a Job</a></li><li><a href="#companies">Find Candidates</a></li><li><a href="#login">Employer Login</a></li></ul></div>
+</div><div class="copyright">© 2026 JobConnect. All Rights Reserved.</div></footer>
+</section>
+<section class="route-page" id="page-contact" data-route="contact" hidden>
+<nav>
+<div class="logo">Job<span>Connect</span></div>
+<ul class="nav-links"><li><a class="" href="#home">Home</a></li><li><a class="" href="#jobs">Jobs</a></li><li><a class="" href="#companies">Companies</a></li><li><a class="" href="#about">About</a></li><li><a class="active" href="#contact">Contact</a></li></ul>
+<div class="nav-buttons"><a class="login-btn" href="#login">Login</a><a class="register-btn" href="#register">Register</a></div>
+</nav>
+<main class="inner-page">
+<section class="page-hero"><p class="eyebrow">CONTACT US</p><h1>We'd Love to Hear From You</h1>
+<p>For questions, suggestions, project feedback or support, contact us through the email below.</p></section>
+<div class="container">
+<section class="contact-card"><div class="contact-icon">✉️</div><h2>Email</h2>
+<a class="contact-email" href="mailto:prashantcodercse2025@gmail.com">prashantcodercse2025@gmail.com</a>
+<p>We will be happy to receive your queries and feedback.</p></section>
+</div>
+</main>
+<footer><div class="footer-content">
+<div><h3>JobConnect</h3><p>Connecting talented job seekers with companies and career opportunities.</p></div>
+<div><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#companies">Companies</a></li><li><a href="#about">About</a></li></ul></div>
+<div><h3>For Employers</h3><ul><li><a href="#login">Post a Job</a></li><li><a href="#companies">Find Candidates</a></li><li><a href="#login">Employer Login</a></li></ul></div>
+</div><div class="copyright">© 2026 JobConnect. All Rights Reserved.</div></footer>
+</section>
+<section class="route-page" id="page-login" data-route="login" hidden>
+<div class="auth-container">
+<div class="auth-left">
+<div class="auth-brand">JobConnect</div>
+<h1>Welcome Back!</h1>
+<p>Login to your JobConnect account and continue your journey.</p>
+<div class="auth-role-list">
+<div>👨‍💼 Admin</div>
+<div>🎓 Job Seeker</div>
+<div>🏢 Company</div>
+</div>
+</div>
+<div class="auth-card">
+<a class="back-home" href="#home">← Back to Home</a>
+<h2>Login</h2>
+<p class="auth-subtitle">Choose your account type and login</p>
+<form id="loginForm">
+<div class="form-group">
+<label>Login As</label>
+<div class="role-selection three-roles">
+<label class="role-option">
+<input name="loginRole" type="radio" value="admin"/>
+<span><b>👨‍💼</b><strong>Admin</strong><small>Manage portal</small></span>
+</label>
+<label class="role-option">
+<input checked="" name="loginRole" type="radio" value="jobseeker"/>
+<span><b>🎓</b><strong>Job Seeker</strong><small>Find jobs</small></span>
+</label>
+<label class="role-option">
+<input name="loginRole" type="radio" value="company"/>
+<span><b>🏢</b><strong>Company</strong><small>Hire talent</small></span>
+</label>
+</div>
+</div>
+<div class="form-group">
+<label for="email">Email Address</label>
+<input id="email" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="password">Password</label>
+<div class="password-box" style="display: flex; gap: 10px;">
+<input id="password" placeholder="Enter your password" required="" type="password"/>
+<button id="togglePassword" type="button" class="secondary-btn">Show</button>
+</div>
+</div>
+<div class="login-options" style="display:flex; justify-content:space-between; margin:15px 0;">
+<label style="margin:0; font-weight:normal;"><input type="checkbox"/> Remember me</label>
+<a href="#">Forgot Password?</a>
+</div>
+<button class="auth-btn primary-btn" style="width:100%" type="submit">Login</button>
+</form>
+<p class="switch-auth" style="text-align:center; margin-top:15px;">
+            Don't have an account? <a href="#register">Create Account</a>
+</p>
+</div>
+</div>
+
+</section>
+<section class="route-page" id="page-register" data-route="register" hidden>
+<div class="auth-container">
+<div class="auth-left">
+<div class="auth-brand">JobConnect</div>
+<h1>Join JobConnect</h1>
+<p>Create an account according to your role and start using the portal.</p>
+<div class="auth-role-list">
+<div>👨‍💼 Admin – Manage the platform</div>
+<div>🎓 Job Seeker – Find &amp; apply for jobs</div>
+<div>🏢 Company – Post jobs &amp; hire candidates</div>
+</div>
+</div>
+<div class="auth-card register-card">
+<a class="back-home" href="#home">← Back to Home</a>
+<h2>Create Account</h2>
+<p class="auth-subtitle">Select your account type</p>
+<form id="registerForm">
+<div class="form-group">
+<label>Register As</label>
+<div class="role-selection three-roles">
+<label class="role-option">
+<input name="registerRole" type="radio" value="admin"/>
+<span><b>👨‍💼</b><strong>Admin</strong><small>Portal control</small></span>
+</label>
+<label class="role-option">
+<input checked="" name="registerRole" type="radio" value="jobseeker"/>
+<span><b>🎓</b><strong>Job Seeker</strong><small>Looking for jobs</small></span>
+</label>
+<label class="role-option">
+<input name="registerRole" type="radio" value="company"/>
+<span><b>🏢</b><strong>Company</strong><small>Hiring candidates</small></span>
+</label>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="firstName">First Name</label>
+<input id="firstName" placeholder="First name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="lastName">Last Name</label>
+<input id="lastName" placeholder="Last name" required="" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label for="registerEmail">Email Address</label>
+<input id="registerEmail" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="phone">Phone Number</label>
+<input id="phone" placeholder="Enter phone number" required="" type="tel"/>
+</div>
+<div class="form-group" id="companyNameGroup" style="display:none;">
+<label for="companyName">Company Name</label>
+<input id="companyName" placeholder="Enter company name" type="text"/>
+</div>
+<div class="form-group">
+<label for="registerPassword">Password</label>
+<input id="registerPassword" placeholder="Create password" required="" type="password"/>
+</div>
+<div class="form-group">
+<label for="confirmPassword">Confirm Password</label>
+<input id="confirmPassword" placeholder="Confirm password" required="" type="password"/>
+</div>
+<label class="terms" style="font-weight:normal;">
+<input id="terms" required="" type="checkbox"/>
+                I agree to the Terms &amp; Conditions
+            </label>
+<button class="auth-btn primary-btn" style="width:100%; margin-top:15px;" type="submit">Create Account</button>
+</form>
+<p class="switch-auth" style="text-align:center; margin-top:15px;">
+            Already have an account? <a href="#login">Login</a>
+</p>
+</div>
+</div>
+
+</section>
+<section class="route-page" id="page-apply" data-route="apply" hidden>
+<nav>
+<div class="logo">Job<span>Connect</span></div>
+<div class="dashboard-nav"><a class="login-btn" href="#jobs">← Back to Jobs</a></div>
+</nav>
+<main class="inner-page application-page">
+<section class="page-hero compact">
+<p class="eyebrow">JOB APPLICATION</p>
+<h1 id="applyTitle">Apply for this Job</h1>
+<p id="applyCompany"></p>
+</section>
+<section class="application-card" id="applicationCard">
+<div class="job-details-box" id="jobDetailsBox"></div>
+<form class="job-form" id="applicationForm" style="margin-top: 30px;">
+<h2>Basic Details</h2>
+<p class="form-note" style="color:var(--muted); margin-bottom:15px;">Enter your basic information to submit this application.</p>
+<div class="form-row">
+<div class="form-group">
+<label for="appName">Full Name</label>
+<input id="appName" placeholder="Enter your full name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="appEmail">Email Address</label>
+<input id="appEmail" placeholder="Enter your email" required="" type="email"/>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="appPhone">Phone Number</label>
+<input id="appPhone" placeholder="Enter your phone number" required="" type="tel"/>
+</div>
+<div class="form-group">
+<label for="appEducation">Highest Qualification</label>
+<input id="appEducation" placeholder="e.g. B.Tech CSE" required="" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label for="appSkills">Key Skills</label>
+<input id="appSkills" placeholder="e.g. C++, JavaScript, React" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="appExperience">Experience</label>
+<select id="appExperience" required="">
+<option value="">Select experience</option>
+<option>Fresher</option>
+<option>0-1 Years</option>
+<option>1-3 Years</option>
+<option>3+ Years</option>
+</select>
+</div>
+<button class="auth-btn primary-btn" style="width:100%; margin-top:20px;" type="submit">Submit Application</button>
+</form>
+</section>
+<section class="application-success empty-state" id="successBox" style="display:none">
+<div class="success-icon" style="font-size:3rem; color:var(--success);">✓</div>
+<h1>Application Submitted!</h1>
+<p id="successText">Applied successfully. Best of luck! 🎉</p>
+<div class="success-actions" style="display:flex; gap:10px; justify-content:center; margin-top:20px;">
+<a class="primary-btn" href="#jobs">Browse More Jobs</a>
+<a class="secondary-btn" href="#jobseeker-dashboard">Go to Dashboard</a>
+</div>
+</section>
+</main>
+
+</section>
+<section class="route-page" id="page-jobseeker-dashboard" data-route="jobseeker-dashboard" hidden><nav><div class="logo">Job<span>Connect</span></div>
+<div class="dashboard-nav" style="display:flex; align-items:center; gap:15px;"><span>Job Seeker</span><button class="logout-btn primary-btn" id="logoutBtn" data-logout="true">Logout</button></div></nav>
+<main class="dashboard-container"><div class="dashboard-header"><div><p class="eyebrow">JOB SEEKER PANEL</p>
+<h1>Welcome, <span id="seekerName">Job Seeker</span> 👋</h1><p>Discover opportunities and track applications.</p></div>
+<a class="primary-btn" href="#home">Find Jobs</a></div>
+<section class="stats-grid"><div class="stat-card"><span style="font-size:2rem;">🔎</span><h3>4+</h3><p>Available Jobs</p></div>
+<div class="stat-card"><span style="font-size:2rem;">📄</span><h3 id="myApplicationCount">0</h3><p>Applications</p></div>
+<div class="stat-card"><span style="font-size:2rem;">⭐</span><h3>Active</h3><p>Profile Status</p></div></section>
+<section class="dashboard-card"><div class="card-heading"><div><h2>Quick Actions</h2><p>Start your job search.</p></div></div>
+<div class="quick-actions"><a class="quick-action secondary-btn" href="#home">🔍 Search Jobs</a>
+<button class="quick-action secondary-btn" onclick="alert('Profile section can be added in the next phase.')">👤 My Profile</button>
+<button class="quick-action secondary-btn" onclick="alert('Saved jobs feature can be added next.')">❤️ Saved Jobs</button></div></section></main>
+</section>
+<section class="route-page" id="page-company-dashboard" data-route="company-dashboard" hidden>
+<nav><div class="logo">Job<span>Connect</span></div>
+<div class="dashboard-nav" style="display:flex; align-items:center; gap:15px;"><span id="welcomeCompany">Company Dashboard</span><button class="logout-btn primary-btn" id="logoutBtn" data-logout="true">Logout</button></div></nav>
+<main class="dashboard-container">
+<div class="dashboard-header"><div><p class="eyebrow">EMPLOYER PANEL</p><h1>Company Dashboard</h1><p>Post jobs and manage your vacancies.</p></div>
+<button class="primary-btn" id="showPostJob">+ Post New Job</button></div>
+<section class="stats-grid">
+<div class="stat-card"><span style="font-size:2rem;">📢</span><h3 id="jobCount">0</h3><p>Jobs Posted</p></div>
+<div class="stat-card"><span style="font-size:2rem;">📄</span><h3 id="applicationCount">0</h3><p>Total Applications</p></div>
+<div class="stat-card"><span style="font-size:2rem;">👥</span><h3 id="candidateCount">0</h3><p>Candidates</p></div>
+</section>
+<section class="dashboard-card" id="postJobPanel" style="display:none">
+<div class="card-heading"><div><h2>Post a New Job</h2><p>Add a vacancy for job seekers.</p></div><button class="close-btn" id="closePostJob" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">×</button></div>
+<form class="job-form" id="postJobForm" style="margin-top:20px;">
+<div class="form-row"><div class="form-group"><label>Job Title</label><input id="jobTitle" placeholder="e.g. Frontend Developer" required=""/></div>
+<div class="form-group"><label>Location</label><input id="jobLocation" placeholder="e.g. Kanpur / Remote" required=""/></div></div>
+<div class="form-row"><div class="form-group"><label>Job Type</label><select id="jobType" required=""><option value="">Select type</option><option>Full Time</option><option>Part Time</option><option>Internship</option><option>Remote</option></select></div>
+<div class="form-group"><label>Salary</label><input id="jobSalary" placeholder="e.g. ₹6-10 LPA" required=""/></div></div>
+<div class="form-group"><label>Job Description</label><textarea id="jobDescription" placeholder="Responsibilities and requirements" required="" rows="4"></textarea></div>
+<button class="auth-btn primary-btn" style="margin-top:20px;" type="submit">Publish Job</button></form></section>
+<section class="dashboard-card" style="margin-top:20px;"><div class="card-heading"><div><h2>My Posted Jobs</h2><p>Manage your company's active vacancies.</p></div></div><div id="companyJobs"></div></section>
+</main></section>
+<section class="route-page" id="page-admin-dashboard" data-route="admin-dashboard" hidden>
+<nav><div class="logo">Job<span>Connect</span></div>
+<div class="dashboard-nav" style="display:flex; align-items:center; gap:15px;"><span id="welcomeCompany">Admin Dashboard</span><button class="logout-btn primary-btn" id="logoutBtn" data-logout="true">Logout</button></div></nav>
+<main class="dashboard-container">
+<div class="dashboard-header"><div><p class="eyebrow">ADMIN PANEL</p><h1>Admin Dashboard</h1><p>Manage portal settings.</p></div>
+<button class="primary-btn" id="showPostJob">+ Manage Portal</button></div>
+<section class="stats-grid">
+<div class="stat-card"><span style="font-size:2rem;">📢</span><h3 id="jobCount">0</h3><p>Total Jobs</p></div>
+<div class="stat-card"><span style="font-size:2rem;">📄</span><h3 id="applicationCount">0</h3><p>Total Users</p></div>
+<div class="stat-card"><span style="font-size:2rem;">👥</span><h3 id="candidateCount">0</h3><p>Active Companies</p></div>
+</section>
+<section class="dashboard-card" style="margin-top:20px;"><div class="card-heading"><div><h2>Portal Overview</h2><p>Admin stats will appear here.</p></div></div><div id="companyJobs"></div></section>
+</main></section>
+<section class="route-page" id="page-marketing" data-route="marketing" hidden><nav>
+<div class="logo">Job<span>Connect</span></div>
+<ul class="nav-links"><li><a class="" href="#home">Home</a></li><li><a class="active" href="#jobs">Jobs</a></li><li><a class="" href="#companies">Companies</a></li><li><a class="" href="#about">About</a></li><li><a class="" href="#contact">Contact</a></li></ul>
+<div class="nav-buttons"><a class="login-btn" href="#login">Login</a><a class="register-btn" href="#register">Register</a></div>
+</nav>
+<main class="inner-page"><section class="page-hero compact"><p class="eyebrow">MARKETING JOBS</p><h1>Marketing Careers</h1><p>Explore marketing opportunities selected for JobConnect users.</p></section>
+<section class="listing-page">
+<div class="container">
+<div class="listing-header"><h2>Marketing Jobs</h2><p>Browse all available roles in the marketing category.</p></div>
+<div class="job-grid js-live-category-jobs"></div>
+</div>
+</section></main><footer><div class="footer-content">
+<div><h3>JobConnect</h3><p>Connecting talented job seekers with companies and career opportunities.</p></div>
+<div><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#companies">Companies</a></li><li><a href="#about">About</a></li></ul></div>
+<div><h3>For Employers</h3><ul><li><a href="#login">Post a Job</a></li><li><a href="#companies">Find Candidates</a></li><li><a href="#login">Employer Login</a></li></ul></div>
+</div><div class="copyright">© 2026 JobConnect. All Rights Reserved.</div></footer>
+</section>
+<section class="route-page" id="page-finance" data-route="finance" hidden><nav>
+<div class="logo">Job<span>Connect</span></div>
+<ul class="nav-links"><li><a class="" href="#home">Home</a></li><li><a class="active" href="#jobs">Jobs</a></li><li><a class="" href="#companies">Companies</a></li><li><a class="" href="#about">About</a></li><li><a class="" href="#contact">Contact</a></li></ul>
+<div class="nav-buttons"><a class="login-btn" href="#login">Login</a><a class="register-btn" href="#register">Register</a></div>
+</nav>
+<main class="inner-page"><section class="page-hero compact"><p class="eyebrow">FINANCE JOBS</p><h1>Finance Careers</h1><p>Explore finance opportunities selected for JobConnect users.</p></section>
+<section class="listing-page">
+<div class="container">
+<div class="listing-header"><h2>Finance Jobs</h2><p>Browse all available roles in the finance category.</p></div>
+<div class="job-grid js-live-category-jobs"></div>
+</div>
+</section></main><footer><div class="footer-content">
+<div><h3>JobConnect</h3><p>Connecting talented job seekers with companies and career opportunities.</p></div>
+<div><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#companies">Companies</a></li><li><a href="#about">About</a></li></ul></div>
+<div><h3>For Employers</h3><ul><li><a href="#login">Post a Job</a></li><li><a href="#companies">Find Candidates</a></li><li><a href="#login">Employer Login</a></li></ul></div>
+</div><div class="copyright">© 2026 JobConnect. All Rights Reserved.</div></footer>
+</section>
+<section class="route-page" id="page-design" data-route="design" hidden><nav>
+<div class="logo">Job<span>Connect</span></div>
+<ul class="nav-links"><li><a class="" href="#home">Home</a></li><li><a class="active" href="#jobs">Jobs</a></li><li><a class="" href="#companies">Companies</a></li><li><a class="" href="#about">About</a></li><li><a class="" href="#contact">Contact</a></li></ul>
+<div class="nav-buttons"><a class="login-btn" href="#login">Login</a><a class="register-btn" href="#register">Register</a></div>
+</nav>
+<main class="inner-page"><section class="page-hero compact"><p class="eyebrow">DESIGN JOBS</p><h1>Design Careers</h1><p>Explore design opportunities selected for JobConnect users.</p></section>
+<section class="listing-page">
+<div class="container">
+<div class="listing-header"><h2>Design Jobs</h2><p>Browse all available roles in the design category.</p></div>
+<div class="job-grid js-live-category-jobs"></div>
+</div>
+</section></main><footer><div class="footer-content">
+<div><h3>JobConnect</h3><p>Connecting talented job seekers with companies and career opportunities.</p></div>
+<div><h3>Quick Links</h3><ul><li><a href="#home">Home</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#companies">Companies</a></li><li><a href="#about">About</a></li></ul></div>
+<div><h3>For Employers</h3><ul><li><a href="#login">Post a Job</a></li><li><a href="#companies">Find Candidates</a></li><li><a href="#login">Employer Login</a></li></ul></div>
+</div><div class="copyright">© 2026 JobConnect. All Rights Reserved.</div></footer>
+</section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
