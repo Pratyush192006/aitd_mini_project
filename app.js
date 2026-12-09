@@ -1,6 +1,11 @@
 (() => {
 "use strict";
-const routes = ["home","jobs","companies","about","contact","login","register","apply","jobseeker-dashboard","company-dashboard","admin-dashboard","marketing","finance","design"];
+const routes = [
+"home","jobs","internships","hackathons","companies",
+"about","contact","login","register","apply",
+"jobseeker-dashboard","company-dashboard","admin-dashboard",
+"marketing","finance","design"
+];
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const safeRead = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
@@ -11,12 +16,107 @@ let jobs = safeRead("jobconnectJobs", defaultJobs);
 if (!Array.isArray(jobs) || jobs.length===0) jobs = defaultJobs.slice();
 let currentUser = safeRead("jobconnectCurrentUser", null);
 let selectedJobIndex = null;
+// ===== INTERNSHIP DATA =====
+
+let internships = safeRead("jobconnectInternships", [
+ {
+  id: 1,
+  title: "Frontend Developer Intern",
+  company: "TechNova",
+  location: "Remote",
+  mode: "Remote",
+  duration: "3 Months",
+  stipend: "₹10,000/month",
+  skills: "HTML, CSS, JavaScript",
+  deadline: "31 Jan 2027",
+  description: "Work on real-world frontend development projects."
+ },
+ {
+  id: 2,
+  title: "Python Developer Intern",
+  company: "CodeWorks",
+  location: "Bengaluru",
+  mode: "On-site",
+  duration: "6 Months",
+  stipend: "₹15,000/month",
+  skills: "Python, SQL, Git",
+  deadline: "15 Jan 2027",
+  description: "Develop Python applications and APIs."
+ },
+ {
+  id: 3,
+  title: "UI/UX Design Intern",
+  company: "Pixel Studio",
+  location: "Hybrid",
+  mode: "Hybrid",
+  duration: "2 Months",
+  stipend: "Unpaid",
+  skills: "Figma, UI Design",
+  deadline: "20 Jan 2027",
+  description: "Design user-friendly interfaces."
+ }
+]);
+
+// ===== HACKATHON DATA =====
+
+let hackathons = safeRead("jobconnectHackathons", [
+ {
+  id: 1,
+  title: "National Innovation Hackathon",
+  organizer: "Innovation Council",
+  mode: "Online",
+  location: "Online",
+  teamSize: "2-4 Members",
+  prize: "₹1,00,000",
+  theme: "AI & Technology",
+  date: "20-22 Feb 2027",
+  deadline: "31 Jan 2027",
+  description: "Build innovative solutions for real-world problems."
+ },
+ {
+  id: 2,
+  title: "Code For Campus",
+  organizer: "Campus Tech Community",
+  mode: "Offline",
+  location: "New Delhi",
+  teamSize: "2-5 Members",
+  prize: "₹50,000",
+  theme: "Education Technology",
+  date: "14-15 Mar 2027",
+  deadline: "20 Feb 2027",
+  description: "Create useful solutions for students."
+ },
+ {
+  id: 3,
+  title: "GreenTech Challenge",
+  organizer: "Future Earth Labs",
+  mode: "Hybrid",
+  location: "Pune",
+  teamSize: "1-4 Members",
+  prize: "₹75,000",
+  theme: "Environment",
+  date: "5-6 Apr 2027",
+  deadline: "15 Mar 2027",
+  description: "Develop sustainable technology solutions."
+ }
+]);
+
+if (!localStorage.getItem("jobconnectInternships")) {
+    save("jobconnectInternships", internships);
+}
+
+if (!localStorage.getItem("jobconnectHackathons")) {
+    save("jobconnectHackathons", hackathons);
+}
 function persistJobs(){ save("jobconnectJobs", jobs); }
 function page(route){
  if(!routes.includes(route)) route="home";
  $$(".route-page").forEach(p=>p.hidden = p.dataset.route!==route);
  document.title = ({home:"JobConnect - Find Your Dream Job",jobs:"Jobs - JobConnect",companies:"Companies - JobConnect",login:"Login - JobConnect",register:"Register - JobConnect",apply:"Apply for Job - JobConnect"}[route] || `${route.replaceAll("-"," ")} - JobConnect`);
  if(route==="jobs") renderJobs();
+ if(route==="internships") renderInternships();
+
+if(route==="hackathons") renderHackathons();
  if(["marketing","finance","design"].includes(route)) renderCategory(route);
  if(route==="apply") renderApply();
  if(route.endsWith("dashboard")) renderDashboard(route);
@@ -67,6 +167,144 @@ function renderJobs(){
  const applied=safeRead("jobconnectAppliedJobs",[]);
  target.innerHTML=jobs.map((j,i)=>({j,i})).filter(({j,i})=>(!search||`${j.title} ${j.company} ${j.description}`.toLowerCase().includes(search))&&(!location||(j.location||"").toLowerCase().includes(location))&&(!category||j.category===category)&&!(currentUser && applied.some(a=>a.jobTitle===j.title&&a.company===j.company&&a.email===currentUser.email))).map(({j,i})=>jobCard(j,i)).join("")||'<div class="empty-state"><h3>No jobs match your search</h3><p>Try another keyword or clear the filters.</p></div>';
 }
+
+// ===== OPPORTUNITY CARD =====
+
+function opportunityCard(item, type) {
+
+ const isInternship = type === "internship";
+
+ const savedKey = isInternship
+  ? "jobconnectSavedInternships"
+  : "jobconnectSavedHackathons";
+
+ const saved = safeRead(savedKey, []);
+
+ const isSaved = saved.some(x => x.id === item.id);
+
+ return `
+ <article class="opportunity-card">
+
+  <span class="opportunity-label">
+   ${isInternship ? "INTERNSHIP" : "HACKATHON"}
+  </span>
+
+  <h2>${esc(item.title)}</h2>
+
+  <p class="opportunity-org">
+   ${esc(isInternship ? item.company : item.organizer)}
+  </p>
+
+  <p>${esc(item.description)}</p>
+
+  <div class="job-info">
+
+   ${
+    isInternship
+    ? `
+      <span>📍 ${esc(item.location)}</span>
+      <span>⏳ ${esc(item.duration)}</span>
+      <span>💰 ${esc(item.stipend)}</span>
+      <span>📅 ${esc(item.deadline)}</span>
+    `
+    : `
+      <span>🌐 ${esc(item.mode)}</span>
+      <span>👥 ${esc(item.teamSize)}</span>
+      <span>🏆 ${esc(item.prize)}</span>
+      <span>📅 ${esc(item.date)}</span>
+      <span>⏳ ${esc(item.deadline)}</span>
+    `
+   }
+
+  </div>
+
+  <p>
+   <strong>
+    ${isInternship ? "Skills:" : "Theme:"}
+   </strong>
+
+   ${esc(isInternship ? item.skills : item.theme)}
+  </p>
+
+  <div class="job-card-actions">
+
+   <button
+    class="primary-btn"
+    type="button"
+    data-opportunity-action="${type}"
+    data-id="${item.id}">
+
+    ${isInternship ? "Apply Now" : "Register Interest"}
+
+   </button>
+
+   <button
+    type="button"
+    class="save-job-btn ${isSaved ? "is-saved" : ""}"
+    data-opportunity-save="${type}"
+    data-id="${item.id}">
+
+    ${isSaved ? "♥ Saved" : "♡ Save"}
+
+   </button>
+
+  </div>
+
+ </article>`;
+}
+
+
+// ===== INTERNSHIP PAGE =====
+
+function renderInternships() {
+
+ const section = $("#page-internships");
+ if (!section) return;
+
+ const search = $("#internshipSearch", section)?.value.toLowerCase() || "";
+
+ const mode = $("#internshipTypeFilter", section)?.value || "";
+
+ const filtered = internships.filter(item => {
+
+  const text = Object.values(item).join(" ").toLowerCase();
+
+  return text.includes(search) &&
+   (!mode || item.mode === mode);
+
+ });
+
+ $(".js-internship-list", section).innerHTML =
+  filtered.map(item => opportunityCard(item, "internship")).join("") ||
+  `<div class="empty-state">No internships found.</div>`;
+}
+
+
+// ===== HACKATHON PAGE =====
+
+function renderHackathons() {
+
+ const section = $("#page-hackathons");
+ if (!section) return;
+
+ const search = $("#hackathonSearch", section)?.value.toLowerCase() || "";
+
+ const mode = $("#hackathonModeFilter", section)?.value || "";
+
+ const filtered = hackathons.filter(item => {
+
+  const text = Object.values(item).join(" ").toLowerCase();
+
+  return text.includes(search) &&
+   (!mode || item.mode === mode);
+
+ });
+
+ $(".js-hackathon-list", section).innerHTML =
+  filtered.map(item => opportunityCard(item, "hackathon")).join("") ||
+  `<div class="empty-state">No hackathons found.</div>`;
+}
+
 function renderCategory(route){
  const section=$("#page-"+route); if(!section)return;
  const category=route[0].toUpperCase()+route.slice(1);
@@ -95,12 +333,15 @@ function renderDashboard(route){
  const role=route==="admin-dashboard"?"admin":route==="company-dashboard"?"company":"jobseeker";
  if(!currentUser){const old=$(".js-login-notice",section);if(!old){const note=document.createElement("div");note.className="notice js-login-notice";note.innerHTML='Please <a href="#login">log in</a> to see your personalized dashboard.';section.prepend(note);}return;}
  const note=$(".js-login-notice",section);if(note)note.remove();
+ if(role==="company" && !["company","admin"].includes(currentUser.role)){navigate("jobseeker-dashboard");return;}
+ if(role==="admin" && currentUser.role!=="admin"){navigate("jobseeker-dashboard");return;}
  const apps=safeRead("jobconnectAppliedJobs",[]).filter(a=>a.email===currentUser.email);
  const myJobs=jobs.filter(j=>j.postedBy===currentUser.email);
  const container=$(".dashboard-container, .container, .content",section)||section;
  let generated=$(".js-dashboard-data",container);if(!generated){generated=document.createElement("div");generated.className="js-dashboard-data";container.append(generated);}
  if(role==="jobseeker") generated.innerHTML=`<div class="stats-grid"><div class="stat-card"><strong>${apps.length}</strong>Applied Jobs</div><div class="stat-card"><strong>${jobs.length}</strong>Available Jobs</div></div><h2>My Applications</h2>${apps.length?apps.map(a=>`<article class="content-card"><h3>${esc(a.jobTitle)}</h3><p>${esc(a.company)} · ${esc(a.status||"Submitted")}</p></article>`).join(""):'<p>You have not applied for any jobs yet. <a href="#jobs">Find jobs</a>.</p>'}`;
- else generated.innerHTML=`<div class="stats-grid"><div class="stat-card"><strong>${myJobs.length}</strong>Jobs Posted</div><div class="stat-card"><strong>${apps.length}</strong>Applications in your account</div></div><h2>Manage Jobs</h2><p>Use the form above to post a job. Your jobs are saved in this browser.</p>${myJobs.map(j=>`<article class="content-card"><h3>${esc(j.title)}</h3><p>${esc(j.location)} · ${esc(j.type)} · ${esc(j.salary)}</p></article>`).join("")}`;
+ else generated.innerHTML=`<div class="stats-grid"><div class="stat-card"><strong>${myJobs.length}</strong>Jobs Posted</div><div class="stat-card"><strong>${internships.filter(x=>x.postedBy===currentUser.email).length}</strong>Internships Posted</div><div class="stat-card"><strong>${hackathons.filter(x=>x.postedBy===currentUser.email).length}</strong>Hackathons Posted</div><div class="stat-card"><strong>${apps.length}</strong>Applications in your account</div></div><p>Your published opportunities are listed below. You can remove a post you own.</p>`;
+ if(role==="company" || role==="admin") renderCompanyPosts(section);
  if(role==="jobseeker") renderSeekerTools(container);
 }
 function profileStorageKey(){return `jobconnectProfile_${(currentUser?.email||"guest").toLowerCase()}`;}
@@ -131,6 +372,19 @@ function bindApplyButtons(){
   if(btn){selectedJobIndex=Number(btn.dataset.apply);location.hash="apply";page("apply");}
  });
 }
+function renderCompanyPosts(section){
+ const target=$("#companyJobs",section); if(!target || !currentUser)return;
+ const own=(items,type)=>items.map((item,index)=>({item,index,type})).filter(x=>x.item.postedBy===currentUser.email);
+ const all=[...own(jobs,"job"),...own(internships,"internship"),...own(hackathons,"hackathon")];
+ target.innerHTML=all.length?all.map(({item,type})=>`<article class="posted-opportunity"><div><span class="badge">${type[0].toUpperCase()+type.slice(1)}</span><h3>${esc(item.title)}</h3><p>${esc(item.company||item.organizer||currentUser.name)} · ${esc(item.location||"Location not specified")}</p><p>${esc(item.description||"").slice(0,180)}</p></div><div class="quick-actions"><button type="button" class="secondary-btn danger" data-delete-post="${type}" data-post-id="${esc(item.id)}">Delete</button></div></article>`).join(""):'<div class="empty-state"><h3>No posts yet</h3><p>Use the forms above to publish your first opportunity.</p></div>';
+}
+function refreshOpportunityLists(){
+ save("jobconnectInternships",internships);save("jobconnectHackathons",hackathons);persistJobs();
+ renderJobs();renderInternships();renderHackathons();
+ const companyPage=$("#page-company-dashboard");if(companyPage)renderCompanyPosts(companyPage);
+}
+function formValue(form,id){return $("#"+id,form)?.value.trim()||"";}
+
 function bindForms(){
  document.addEventListener("change",e=>{if(e.target.name==="loginRole"||e.target.name==="registerRole")updateAuthRoleFields(currentRoute());});
  document.addEventListener("input",e=>{if(["jobSearch","locationSearch","categoryFilter"].includes(e.target.id))renderJobs();});
@@ -140,10 +394,9 @@ function bindForms(){
    e.preventDefault();const email=$("#email",form)?.value.trim();const password=$('input[type="password"]',form)?.value;const role=roleFrom(form,"loginRole");
    const users=safeRead("jobconnectUsers",[]);const found=users.find(u=>u.email.toLowerCase()===String(email).toLowerCase()&&u.password===password&&u.role===role);
    if(found){currentUser={name:found.firstName?`${found.firstName} ${found.lastName||""}`.trim():found.companyName||found.email,email:found.email,role:found.role};save("jobconnectCurrentUser",currentUser);ensureMessage(form,"Login successful. Opening your dashboard…");setTimeout(()=>navigate(role==="admin"?"admin-dashboard":role==="company"?"company-dashboard":"jobseeker-dashboard"),450);}
-   else if(email&&password){currentUser={name:email.split("@")[0],email,role};save("jobconnectCurrentUser",currentUser);ensureMessage(form,"Demo login successful. Dashboard opened. For a real production site, connect secure server-side authentication.");setTimeout(()=>navigate(role==="admin"?"admin-dashboard":role==="company"?"company-dashboard":"jobseeker-dashboard"),700);}
-   else ensureMessage(form,"Enter your email and password.",false);
+   else ensureMessage(form,"Invalid email, password, or account type. Please register first or check your details.",false);
   }else if(form.id==="registerForm"){
-   e.preventDefault();const role=roleFrom(form,"registerRole");const firstName=$("#firstName",form)?.value.trim()||"";const lastName=$("#lastName",form)?.value.trim()||"";const email=$("#registerEmail",form)?.value.trim()||"";const password=$("#registerPassword",form)?.value||"";const confirm=$("#confirmPassword",form)?.value||"";const companyName=$("#companyName",form)?.value.trim()||"";
+   e.preventDefault();let role=roleFrom(form,"registerRole");if(role==="admin")role="jobseeker";const firstName=$("#firstName",form)?.value.trim()||"";const lastName=$("#lastName",form)?.value.trim()||"";const email=$("#registerEmail",form)?.value.trim()||"";const password=$("#registerPassword",form)?.value||"";const confirm=$("#confirmPassword",form)?.value||"";const companyName=$("#companyName",form)?.value.trim()||"";
    if(password.length<6){ensureMessage(form,"Password must be at least 6 characters.",false);return;}if(password!==confirm){ensureMessage(form,"Passwords do not match.",false);return;}if(role==="company"&&!companyName){ensureMessage(form,"Enter your company name.",false);return;}
    const users=safeRead("jobconnectUsers",[]);if(users.some(u=>u.email.toLowerCase()===email.toLowerCase())){ensureMessage(form,"An account with this email already exists. Please log in.",false);return;}
    users.push({role,firstName,lastName,email,password,companyName});save("jobconnectUsers",users);currentUser={name:role==="company"?companyName:`${firstName} ${lastName}`.trim(),email,role};save("jobconnectCurrentUser",currentUser);ensureMessage(form,"Account created successfully. Opening your dashboard.");setTimeout(()=>navigate(role==="company"?"company-dashboard":role==="admin"?"admin-dashboard":"jobseeker-dashboard"),600);
@@ -152,16 +405,33 @@ function bindForms(){
    const application={jobTitle:job.title,company:job.company,email:$("#appEmail",form)?.value.trim()||currentUser?.email||"",name:$("#appName",form)?.value.trim()||"",phone:$("#appPhone",form)?.value.trim()||"",education:$("#appEducation",form)?.value.trim()||"",skills:$("#appSkills",form)?.value.trim()||"",experience:$("#appExperience",form)?.value||"",status:"Submitted",date:new Date().toISOString()};
    if(!application.name||!application.email){ensureMessage(form,"Please enter your name and email.",false);return;}
    const apps=safeRead("jobconnectAppliedJobs",[]);if(apps.some(a=>a.jobTitle===application.jobTitle&&a.company===application.company&&a.email===application.email)){ensureMessage(form,"You have already applied for this job.",false);return;}
-   apps.push(application);save("jobconnectAppliedJobs",apps);const success=$("#successBox",$("#page-apply"));if(success){success.hidden=false;success.textContent="Application submitted successfully! Your application is saved in this browser.";}ensureMessage(form,"Application submitted successfully.");form.reset();renderApply();
+   apps.push(application);save("jobconnectAppliedJobs",apps);const success=$("#successBox",$("#page-apply"));ensureMessage(form,"Application submitted successfully! Your application is saved in this browser.");form.reset();renderApply();
   }else if(form.id==="postJobForm"){
-   e.preventDefault();const title=$("#jobTitle",form)?.value.trim(),locationValue=$("#jobLocation",form)?.value.trim(),type=$("#jobType",form)?.value||"Full-time",salary=$("#jobSalary",form)?.value.trim(),description=$("#jobDescription",form)?.value.trim();if(!title||!locationValue||!description){ensureMessage(form,"Please complete the job title, location, and description.",false);return;}
-   jobs.unshift({title,company:currentUser?.name||"Your Company",location:locationValue,type,salary:salary||"Competitive",description,category:"Other",postedBy:currentUser?.email||"demo@jobconnect.local"});persistJobs();form.reset();ensureMessage(form,"Job posted successfully. It is now available in the Jobs list.");renderJobs();renderDashboard(currentRoute());
+   e.preventDefault();if(!currentUser||!["company","admin"].includes(currentUser.role)){ensureMessage(form,"Please log in with a company account to post opportunities.",false);return;}
+   const title=$("#jobTitle",form)?.value.trim(),locationValue=$("#jobLocation",form)?.value.trim(),type=$("#jobType",form)?.value||"Full Time",salary=$("#jobSalary",form)?.value.trim(),description=$("#jobDescription",form)?.value.trim();if(!title||!locationValue||!description){ensureMessage(form,"Please complete the job title, location, and description.",false);return;}
+   jobs.unshift({id:Date.now(),title,company:currentUser.name||"Your Company",location:locationValue,type,salary:salary||"Competitive",description,category:"Other",postedBy:currentUser.email});persistJobs();form.reset();ensureMessage(form,"Job posted successfully. It is now available in the Jobs list.");renderJobs();renderDashboard(currentRoute());
+  }else if(form.id==="postInternshipForm"){
+   e.preventDefault();if(!currentUser||!["company","admin"].includes(currentUser.role)){ensureMessage(form,"Please log in with a company account to post opportunities.",false);return;}
+   const title=formValue(form,"internshipTitlePost"),locationValue=formValue(form,"internshipLocationPost"),mode=formValue(form,"internshipModePost"),duration=formValue(form,"internshipDurationPost"),stipend=formValue(form,"internshipStipendPost"),skills=formValue(form,"internshipSkillsPost"),deadline=formValue(form,"internshipDeadlinePost"),description=formValue(form,"internshipDescriptionPost");
+   if(!title||!locationValue||!mode||!duration||!deadline||!description){ensureMessage(form,"Please fill all required internship fields.",false);return;}
+   internships.unshift({id:Date.now(),title,company:currentUser.name||"Your Company",location:locationValue,mode,duration,stipend:stipend||"Not specified",skills,deadline,description,postedBy:currentUser.email});refreshOpportunityLists();form.reset();ensureMessage(form,"Internship published successfully!");renderDashboard(currentRoute());
+  }else if(form.id==="postHackathonForm"){
+   e.preventDefault();if(!currentUser||!["company","admin"].includes(currentUser.role)){ensureMessage(form,"Please log in with a company account to post opportunities.",false);return;}
+   const title=formValue(form,"hackathonTitlePost"),organizer=formValue(form,"hackathonOrganizerPost"),mode=formValue(form,"hackathonModePost"),locationValue=formValue(form,"hackathonLocationPost"),teamSize=formValue(form,"hackathonTeamPost"),prize=formValue(form,"hackathonPrizePost"),theme=formValue(form,"hackathonThemePost"),date=formValue(form,"hackathonDatePost"),deadline=formValue(form,"hackathonDeadlinePost"),description=formValue(form,"hackathonDescriptionPost");
+   if(!title||!organizer||!mode||!locationValue||!theme||!date||!deadline||!description){ensureMessage(form,"Please fill all required hackathon fields.",false);return;}
+   hackathons.unshift({id:Date.now(),title,organizer,company:organizer,mode,location:locationValue,teamSize:teamSize||"Not specified",prize:prize||"Not specified",theme,date,deadline,description,postedBy:currentUser.email});refreshOpportunityLists();form.reset();ensureMessage(form,"Hackathon published successfully!");renderDashboard(currentRoute());
   }
  });
 }
 function bindOtherActions(){
  document.addEventListener("click",e=>{
+  const panelButton=e.target.closest("[data-post-panel]");
+  if(panelButton){const type=panelButton.dataset.postPanel;const jobPanel=$("#postJobPanel");if(jobPanel)jobPanel.style.display=type==="job"?"block":"none";$$('[data-post-form]').forEach(f=>f.hidden=f.dataset.postForm!==type);const selected=$("[data-post-form=\""+type+"\"]");if(selected)selected.scrollIntoView({behavior:"smooth",block:"center"});return;}
+  const deleteButton=e.target.closest("[data-delete-post]");
+  if(deleteButton){if(!currentUser||!confirm("Delete this post? This cannot be undone."))return;const type=deleteButton.dataset.deletePost,id=Number(deleteButton.dataset.postId);if(type==="job")jobs=jobs.filter(x=>!(Number(x.id)===id&&x.postedBy===currentUser.email));if(type==="internship")internships=internships.filter(x=>!(Number(x.id)===id&&x.postedBy===currentUser.email));if(type==="hackathon")hackathons=hackathons.filter(x=>!(Number(x.id)===id&&x.postedBy===currentUser.email));refreshOpportunityLists();renderDashboard(currentRoute());return;}
   const a=e.target.closest('a[href="#"]');if(a){const text=a.textContent.trim().toLowerCase();if(text.includes("post a job")){e.preventDefault();navigate("login");}else if(text.includes("apply")){e.preventDefault();navigate("jobs");}}
+  if(e.target.closest("#showPostJob")){const panel=$("#postJobPanel");if(panel){panel.style.display="block";panel.scrollIntoView({behavior:"smooth",block:"center"});}$$('[data-post-form]').forEach(f=>f.hidden=true);return;}
+  if(e.target.closest("#closePostJob")){const panel=$("#postJobPanel");if(panel)panel.style.display="none";return;}
   const logout=e.target.closest("[data-logout]");if(logout){currentUser=null;localStorage.removeItem("jobconnectCurrentUser");navigate("home");}
  });
 }
@@ -194,6 +464,132 @@ renderJobs = function(){
 
 function init(){
  rewriteNavigation();bindApplyButtons();bindForms();bindOtherActions();
+
+// ===== OPPORTUNITY INTERACTIONS =====
+
+document.addEventListener("input", e => {
+
+ if(e.target.id === "internshipSearch")
+  renderInternships();
+
+ if(e.target.id === "hackathonSearch")
+  renderHackathons();
+if (e.target.id === "internshipTypeFilter") {
+    renderInternships();
+}
+
+if (e.target.id === "hackathonModeFilter") {
+    renderHackathons();
+}
+});
+
+document.addEventListener("change", e => {
+
+ if(e.target.id === "internshipTypeFilter")
+  renderInternships();
+
+ if(e.target.id === "hackathonModeFilter")
+  renderHackathons();
+
+});
+
+document.addEventListener("click", e => {
+
+ // SAVE INTERNSHIP / HACKATHON
+
+ const saveBtn = e.target.closest("[data-opportunity-save]");
+
+ if(saveBtn) {
+
+  const type = saveBtn.dataset.opportunitySave;
+
+  const isInternship = type === "internship";
+
+  const key = isInternship
+   ? "jobconnectSavedInternships"
+   : "jobconnectSavedHackathons";
+
+  const source = isInternship ? internships : hackathons;
+
+  const item = source.find(x => x.id == saveBtn.dataset.id);
+
+  if(!item) return;
+
+  const list = safeRead(key, []);
+
+  const exists = list.some(x => x.id === item.id);
+
+  save(key, exists
+   ? list.filter(x => x.id !== item.id)
+   : [...list, item]
+  );
+
+  isInternship ? renderInternships() : renderHackathons();
+
+  return;
+ }
+
+ // APPLY / REGISTER INTEREST
+
+ const action = e.target.closest("[data-opportunity-action]");
+
+ if(action) {
+
+  if(!currentUser) {
+   alert("Please login first.");
+   navigate("login");
+   return;
+  }
+
+  if(currentUser.role !== "jobseeker") {
+   alert("Please login as Job Seeker.");
+   return;
+  }
+
+  const type = action.dataset.opportunityAction;
+
+  const isInternship = type === "internship";
+
+  const source = isInternship ? internships : hackathons;
+
+  const item = source.find(x => x.id == action.dataset.id);
+
+  if(!item) return;
+
+  const key = isInternship
+   ? "jobconnectInternshipApplications"
+   : "jobconnectHackathonRegistrations";
+
+  const list = safeRead(key, []);
+
+  const exists = list.some(x =>
+   x.id === item.id &&
+   x.email === currentUser.email
+  );
+
+  if(exists) {
+   alert("You have already submitted this request.");
+   return;
+  }
+
+  list.push({
+   id: item.id,
+   title: item.title,
+   email: currentUser.email,
+   date: new Date().toISOString()
+  });
+
+  save(key, list);
+
+  alert(isInternship
+   ? "Internship application saved successfully!"
+   : "Hackathon interest registered successfully!"
+  );
+
+ }
+
+});
+
  document.addEventListener("click",e=>{
   const action=e.target.closest("[data-dashboard-action]");
   if(action){const profile=$("#profilePanel"),saved=$("#savedJobsPanel");if(profile)profile.hidden=action.dataset.dashboardAction!=="profile";if(saved)saved.hidden=action.dataset.dashboardAction!=="saved";if(!profile||!saved){renderDashboard("jobseeker-dashboard");const p=$("#profilePanel"),s=$("#savedJobsPanel");if(p)p.hidden=action.dataset.dashboardAction!=="profile";if(s)s.hidden=action.dataset.dashboardAction!=="saved";}return;}
@@ -225,7 +621,17 @@ function init(){
  const setTheme=()=>{const dark=localStorage.getItem("jobconnectTheme")==="dark";document.documentElement.classList.toggle("dark-theme",dark);themeButton.textContent=dark?"☀ Light":"🌙 Dark";};
  setTheme();themeButton.addEventListener("click",()=>{localStorage.setItem("jobconnectTheme",document.documentElement.classList.contains("dark-theme")?"light":"dark");setTheme();});
  window.addEventListener("hashchange",()=>{rewriteNavigation();page(currentRoute());});
- // Clicks from embedded page content should switch the SPA route.
+ // Reliable auth-page navigation: handle Create Account/Login links before other listeners.
+ document.addEventListener("click", e => {
+  const authLink = e.target.closest('a[href="#register"], a[href="#login"]');
+  if (!authLink) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const route = authLink.getAttribute("href").slice(1);
+  if (location.hash !== `#${route}`) history.pushState(null, "", `#${route}`);
+  page(route);
+ });
+ // General in-app hash navigation.
  document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const route=a.getAttribute("href").slice(1).split("?")[0];if(routes.includes(route)){e.preventDefault();if(a.getAttribute("href").includes("?")){const q=a.getAttribute("href").split("?")[1];history.replaceState(null,"",`#${route}?${q}`);}else if(location.hash!==`#${route}`)location.hash=route;page(route);}});
  page(currentRoute());
 }
