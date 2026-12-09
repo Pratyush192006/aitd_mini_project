@@ -408,8 +408,6 @@ label {
 }
 .footer-content h3 { color: #fff; margin-bottom: 15px;}
 .footer-content ul { list-style: none; padding: 0; margin: 0;}
-.footer
-
 /* Added JobConnect interactions */
 .job-card-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .save-job-btn{background:#fff;color:#334155;border:1px solid #dbe3ef;padding:10px 14px}
@@ -440,3 +438,17 @@ label {
   .saved-job-item { align-items: stretch; flex-direction: column; }
   .seeker-panel .card-heading { align-items: flex-start; }
 }
+
+
+/* Opportunity publishing and employer management */
+.post-opportunity-panel { margin-top: 22px; }
+.post-opportunity-form { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.post-opportunity-form[hidden] { display: none !important; }
+.post-type-tabs button { min-width: 130px; }
+.posted-opportunity { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.posted-opportunity:last-child { border-bottom:0; }
+.posted-opportunity h3 { margin:0 0 6px; }
+.posted-opportunity p { margin:4px 0; }
+.posted-opportunity .quick-actions { margin-top:0; }
+.form-message { min-height:1.4em; font-weight:600; color:var(--success); }
+@media(max-width:640px){.posted-opportunity{flex-direction:column}.form-row{grid-template-columns:1fr}.post-type-tabs button{flex:1}}
