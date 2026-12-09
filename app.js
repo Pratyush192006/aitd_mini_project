@@ -101,7 +101,30 @@ function renderDashboard(route){
  let generated=$(".js-dashboard-data",container);if(!generated){generated=document.createElement("div");generated.className="js-dashboard-data";container.append(generated);}
  if(role==="jobseeker") generated.innerHTML=`<div class="stats-grid"><div class="stat-card"><strong>${apps.length}</strong>Applied Jobs</div><div class="stat-card"><strong>${jobs.length}</strong>Available Jobs</div></div><h2>My Applications</h2>${apps.length?apps.map(a=>`<article class="content-card"><h3>${esc(a.jobTitle)}</h3><p>${esc(a.company)} · ${esc(a.status||"Submitted")}</p></article>`).join(""):'<p>You have not applied for any jobs yet. <a href="#jobs">Find jobs</a>.</p>'}`;
  else generated.innerHTML=`<div class="stats-grid"><div class="stat-card"><strong>${myJobs.length}</strong>Jobs Posted</div><div class="stat-card"><strong>${apps.length}</strong>Applications in your account</div></div><h2>Manage Jobs</h2><p>Use the form above to post a job. Your jobs are saved in this browser.</p>${myJobs.map(j=>`<article class="content-card"><h3>${esc(j.title)}</h3><p>${esc(j.location)} · ${esc(j.type)} · ${esc(j.salary)}</p></article>`).join("")}`;
+ if(role==="jobseeker") renderSeekerTools(container);
 }
+function profileStorageKey(){return `jobconnectProfile_${(currentUser?.email||"guest").toLowerCase()}`;}
+function renderSeekerTools(container){
+ let tools=$(".js-seeker-tools",container);
+ if(!tools){tools=document.createElement("div");tools.className="js-seeker-tools";container.append(tools);}
+ const profile=safeRead(profileStorageKey(),{});
+ const saved=savedJobList();
+ tools.innerHTML=`<section class="dashboard-card seeker-panel" id="profilePanel" hidden>
+  <div class="card-heading"><div><h2>My Profile</h2><p>Update your details to keep your profile complete.</p></div><button type="button" class="secondary-btn" data-close-panel>Close</button></div>
+  <form id="seekerProfileForm" class="job-form">
+   <div class="form-row"><div class="form-group"><label for="profileName">Full Name</label><input id="profileName" name="name" value="${esc(profile.name||currentUser.name||"")}" required></div><div class="form-group"><label for="profileEmail">Email</label><input id="profileEmail" value="${esc(currentUser.email||"")}" readonly></div></div>
+   <div class="form-row"><div class="form-group"><label for="profilePhone">Phone Number</label><input id="profilePhone" name="phone" type="tel" value="${esc(profile.phone||"")}" placeholder="Enter phone number"></div><div class="form-group"><label for="profileLocation">Location</label><input id="profileLocation" name="location" value="${esc(profile.location||"")}" placeholder="City, State"></div></div>
+   <div class="form-row"><div class="form-group"><label for="profileEducation">Education</label><input id="profileEducation" name="education" value="${esc(profile.education||"")}" placeholder="e.g. B.Tech CSE"></div><div class="form-group"><label for="profileExperience">Experience</label><select id="profileExperience" name="experience"><option value="Fresher" ${profile.experience==="Fresher"?"selected":""}>Fresher</option><option value="0-1 Years" ${profile.experience==="0-1 Years"?"selected":""}>0-1 Years</option><option value="1-3 Years" ${profile.experience==="1-3 Years"?"selected":""}>1-3 Years</option><option value="3+ Years" ${profile.experience==="3+ Years"?"selected":""}>3+ Years</option></select></div></div>
+   <div class="form-group"><label for="profileSkills">Skills</label><textarea id="profileSkills" name="skills" rows="3" placeholder="C++, HTML, CSS, JavaScript">${esc(profile.skills||"")}</textarea></div>
+   <div class="form-group"><label for="profileAbout">About Me</label><textarea id="profileAbout" name="about" rows="3" placeholder="Write a short introduction">${esc(profile.about||"")}</textarea></div>
+   <button type="submit" class="primary-btn">Save Profile</button><p class="js-profile-message" aria-live="polite"></p>
+  </form></section>
+  <section class="dashboard-card seeker-panel" id="savedJobsPanel" hidden>
+   <div class="card-heading"><div><h2>Saved Jobs</h2><p>Your bookmarked opportunities are listed here.</p></div><button type="button" class="secondary-btn" data-close-panel>Close</button></div>
+   <div class="saved-jobs-list">${saved.length?saved.map((job)=>{const index=jobs.findIndex(j=>j.title===job.title&&j.company===job.company);return `<article class="content-card saved-job-item"><div><h3>${esc(job.title)}</h3><p>${esc(job.company)} · ${esc(job.location||"Location not specified")}</p><p>${esc(job.type||"")} · ${esc(job.salary||"")}</p></div><div class="quick-actions">${index>=0?`<button type="button" class="primary-btn" data-saved-apply="${index}">Apply Now</button>`:""}<button type="button" class="secondary-btn" data-remove-saved="${esc(job.title)}" data-company="${esc(job.company)}">Remove</button></div></article>`;}).join(""):'<div class="empty-state"><h3>No saved jobs yet</h3><p>Open the Jobs page and select “Save Job” on any opportunity.</p><a class="primary-btn" href="#jobs">Browse Jobs</a></div>'}</div>
+  </section>`;
+}
+
 function bindApplyButtons(){
  document.addEventListener("click",e=>{
   const btn=e.target.closest("[data-apply]");
@@ -142,14 +165,65 @@ function bindOtherActions(){
   const logout=e.target.closest("[data-logout]");if(logout){currentUser=null;localStorage.removeItem("jobconnectCurrentUser");navigate("home");}
  });
 }
+
+// Added interactive features: saved jobs, expanded filters, and persistent theme.
+function savedJobList(){return safeRead("jobconnectSavedJobs",[]);}
+function jobIsSaved(job){return savedJobList().some(x=>x.title===job.title&&x.company===job.company);}
+function flipSavedJob(job){
+ const list=savedJobList(), exists=list.some(x=>x.title===job.title&&x.company===job.company);
+ save("jobconnectSavedJobs",exists?list.filter(x=>!(x.title===job.title&&x.company===job.company)):[...list,job]);
+}
+const originalJobCard = jobCard;
+jobCard = function(job,index){
+ const card=originalJobCard(job,index);
+ return card.replace('</article>',`<button type="button" class="save-job-btn ${jobIsSaved(job)?'is-saved':''}" data-save="${index}" aria-pressed="${jobIsSaved(job)}">${jobIsSaved(job)?'♥ Saved':'♡ Save Job'}</button></article>`);
+};
+const originalRenderJobs = renderJobs;
+renderJobs = function(){
+ const section=$("#page-jobs"); if(!section)return;
+ $$(".job-list-card",section).forEach(card=>card.remove());
+ let target=$(".js-live-jobs",section);
+ if(!target){target=document.createElement("div");target.className="job-grid js-live-jobs";( $(".container",section)||section).append(target);}
+ const search=$("#jobSearch",section)?.value.toLowerCase()||"", locationValue=$("#locationSearch",section)?.value.toLowerCase()||"", category=$("#categoryFilter",section)?.value||"", type=$("#jobTypeFilter",section)?.value||"", sort=$("#jobSort",section)?.value||"recommended", savedOnly=$("#savedOnly",section)?.checked||false;
+ const applied=safeRead("jobconnectAppliedJobs",[]);
+ const list=jobs.map((j,i)=>({j,i})).filter(({j})=>(!search||`${j.title} ${j.company} ${j.description}`.toLowerCase().includes(search))&&(!locationValue||(j.location||"").toLowerCase().includes(locationValue))&&(!category||j.category===category)&&(!type||j.type===type)&&(!savedOnly||jobIsSaved(j))&&!(currentUser&&applied.some(a=>a.jobTitle===j.title&&a.company===j.company&&a.email===currentUser.email)));
+ if(sort==="title")list.sort((a,b)=>a.j.title.localeCompare(b.j.title));
+ if(sort==="company")list.sort((a,b)=>a.j.company.localeCompare(b.j.company));
+ target.innerHTML=list.map(({j,i})=>jobCard(j,i)).join("")||'<div class="empty-state"><h3>No matching jobs</h3><p>Adjust filters or save jobs from the listings.</p></div>';
+};
+
 function init(){
  rewriteNavigation();bindApplyButtons();bindForms();bindOtherActions();
+ document.addEventListener("click",e=>{
+  const action=e.target.closest("[data-dashboard-action]");
+  if(action){const profile=$("#profilePanel"),saved=$("#savedJobsPanel");if(profile)profile.hidden=action.dataset.dashboardAction!=="profile";if(saved)saved.hidden=action.dataset.dashboardAction!=="saved";if(!profile||!saved){renderDashboard("jobseeker-dashboard");const p=$("#profilePanel"),s=$("#savedJobsPanel");if(p)p.hidden=action.dataset.dashboardAction!=="profile";if(s)s.hidden=action.dataset.dashboardAction!=="saved";}return;}
+  if(e.target.closest("[data-close-panel]")){const panel=e.target.closest(".seeker-panel");if(panel)panel.hidden=true;return;}
+  const remove=e.target.closest("[data-remove-saved]");if(remove){const title=remove.dataset.removeSaved,company=remove.dataset.company;save("jobconnectSavedJobs",savedJobList().filter(j=>!(j.title===title&&j.company===company)));renderSeekerTools($("#page-jobseeker-dashboard .dashboard-container"));const savedPanel=$("#savedJobsPanel");if(savedPanel)savedPanel.hidden=false;return;}
+  const apply=e.target.closest("[data-saved-apply]");if(apply){selectedJobIndex=Number(apply.dataset.savedApply);navigate("apply");return;}
+ });
+ document.addEventListener("submit",e=>{if(e.target.id!=="seekerProfileForm")return;e.preventDefault();const form=e.target;const data={name:$("#profileName",form).value.trim(),phone:$("#profilePhone",form).value.trim(),location:$("#profileLocation",form).value.trim(),education:$("#profileEducation",form).value.trim(),experience:$("#profileExperience",form).value,skills:$("#profileSkills",form).value.trim(),about:$("#profileAbout",form).value.trim()};if(!data.name){$(".js-profile-message",form).textContent="Please enter your name.";return;}save(profileStorageKey(),data);currentUser.name=data.name;save("jobconnectCurrentUser",currentUser);const users=safeRead("jobconnectUsers",[]);const user=users.find(u=>u.email.toLowerCase()===currentUser.email.toLowerCase());if(user){user.firstName=data.name;user.lastName="";save("jobconnectUsers",users);}const nameEl=$("#seekerName");if(nameEl)nameEl.textContent=data.name;$(".js-profile-message",form).textContent="Profile saved successfully!";});
  // Provide search controls on the jobs page when the original page does not contain them.
  const jobsSection=$("#page-jobs");
  if(jobsSection&&!$("#jobSearch",jobsSection)){
   const search=document.createElement("div");search.className="search-box";search.innerHTML='<input id="jobSearch" placeholder="Search job title or company" aria-label="Search jobs"><input id="locationSearch" placeholder="Location" aria-label="Location"><select id="categoryFilter" aria-label="Category"><option value="">All categories</option><option>Technology</option><option>Finance</option><option>Design</option><option>Marketing</option></select>';
   const heading=$("h1,h2",jobsSection);heading?.parentElement?.insertAdjacentElement("afterend",search)||jobsSection.prepend(search);
  }
+ 
+ if(jobsSection){
+  const filters=$(".search-box",jobsSection);
+  if(filters&&!$("#jobTypeFilter",jobsSection)){
+   filters.insertAdjacentHTML("beforeend",'<select id="jobTypeFilter" aria-label="Job type"><option value="">All job types</option><option>Full Time</option><option>Part Time</option><option>Internship</option><option>Remote</option></select><select id="jobSort" aria-label="Sort jobs"><option value="recommended">Recommended</option><option value="title">Title A-Z</option><option value="company">Company A-Z</option></select><label class="saved-filter"><input id="savedOnly" type="checkbox"> Saved only</label><button type="button" id="clearJobFilters" class="secondary-btn">Clear filters</button>');
+  }
+ }
+ document.addEventListener("input",e=>{if(["jobSearch","locationSearch","categoryFilter","jobTypeFilter","jobSort","savedOnly"].includes(e.target.id))renderJobs();});
+ document.addEventListener("click",e=>{
+  const saveButton=e.target.closest("[data-save]");
+  if(saveButton){const job=jobs[Number(saveButton.dataset.save)];if(job){flipSavedJob(job);renderJobs();}return;}
+  if(e.target.closest("#clearJobFilters")){["jobSearch","locationSearch","categoryFilter","jobTypeFilter","jobSort"].forEach(id=>{const el=$("#"+id);if(el)el.value="";});const saved=$("#savedOnly");if(saved)saved.checked=false;renderJobs();}
+ });
+ const themeButton=document.createElement("button");themeButton.type="button";themeButton.id="themeToggle";themeButton.className="theme-toggle";document.body.append(themeButton);
+ const setTheme=()=>{const dark=localStorage.getItem("jobconnectTheme")==="dark";document.documentElement.classList.toggle("dark-theme",dark);themeButton.textContent=dark?"☀ Light":"🌙 Dark";};
+ setTheme();themeButton.addEventListener("click",()=>{localStorage.setItem("jobconnectTheme",document.documentElement.classList.contains("dark-theme")?"light":"dark");setTheme();});
  window.addEventListener("hashchange",()=>{rewriteNavigation();page(currentRoute());});
  // Clicks from embedded page content should switch the SPA route.
  document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const route=a.getAttribute("href").slice(1).split("?")[0];if(routes.includes(route)){e.preventDefault();if(a.getAttribute("href").includes("?")){const q=a.getAttribute("href").split("?")[1];history.replaceState(null,"",`#${route}?${q}`);}else if(location.hash!==`#${route}`)location.hash=route;page(route);}});
