@@ -409,3 +409,34 @@ label {
 .footer-content h3 { color: #fff; margin-bottom: 15px;}
 .footer-content ul { list-style: none; padding: 0; margin: 0;}
 .footer
+
+/* Added JobConnect interactions */
+.job-card-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.save-job-btn{background:#fff;color:#334155;border:1px solid #dbe3ef;padding:10px 14px}
+.save-job-btn.is-saved{background:#fff0f3;color:#be123c;border-color:#fecdd3}
+.saved-filter{display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600}
+.saved-filter input{width:auto}
+.theme-toggle{position:fixed;right:18px;bottom:18px;z-index:1000;border-radius:999px;box-shadow:0 5px 20px #0f172a22}
+.dark-theme{--ink:#e8edf7;--muted:#a7b2c6;--bg:#0d1423;--line:#26334a;--card:#151f32}
+.dark-theme body{background:var(--bg);color:var(--ink)}
+.dark-theme .route-page nav,.dark-theme .site-header,.dark-theme input,.dark-theme select,.dark-theme textarea{background:#111b2d;color:var(--ink);border-color:var(--line)}
+.dark-theme .hero,.dark-theme .page-hero{background:linear-gradient(135deg,#172642,#101a2c)}
+.dark-theme p{color:#b5c0d2}
+.dark-theme .job-info span,.dark-theme .tag,.dark-theme .badge{background:#243149;color:#d5deed}
+.dark-theme .save-job-btn{background:#202d43;color:#dce6f7;border-color:#34445f}
+.dark-theme .save-job-btn.is-saved{background:#4a2437;color:#ffd6e2}
+
+/* Job seeker profile and saved-jobs panels */
+.seeker-panel { margin-top: 22px; scroll-margin-top: 20px; }
+.seeker-panel[hidden] { display: none !important; }
+.seeker-panel .card-heading { gap: 14px; align-items: center; }
+.seeker-panel .job-form { margin-top: 18px; }
+.seeker-panel textarea { resize: vertical; }
+.saved-job-item { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin: 12px 0; }
+.saved-job-item h3 { margin-bottom: 6px; }
+.saved-job-item p { margin: 4px 0; }
+.js-profile-message { color: var(--success); font-weight: 600; }
+@media (max-width: 640px) {
+  .saved-job-item { align-items: stretch; flex-direction: column; }
+  .seeker-panel .card-heading { align-items: flex-start; }
+}
